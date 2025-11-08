@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Shop</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="bg-gray-dark sticky top-0 z-50">
+      <div class="container mx-auto flex justify-between items-center py-4">
+          <!-- Left section: Logo -->
+          <a href="index.html" class="flex items-center">
+            <div>
+                <img src="assets/images/template-white-logo.png" alt="Logo" class="h-14 w-auto mr-4">
+            </div>
+          </a>
+
+          <!-- Hamburger menu (for mobile) -->
+          <div class="flex lg:hidden">
+              <button id="hamburger" class="text-white focus:outline-none">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16m-7 6h7"></path>
+                  </svg>
+              </button>
+          </div>
+
+          <!-- Center section: Menu -->
+          <nav class="hidden lg:flex md:flex-grow justify-center">
+            <ul class="flex justify-center space-x-4 text-white">
+                <li><a href="javascript:void(0);" onclick="loadPage('home')" class="hover:text-secondary font-semibold">Home</a></li>
+                <li><a href="javascript:void(0);" onclick="loadPage('products')" class="hover:text-secondary font-semibold">Shop</a></li>
+                <li><a href="javascript:void(0);" onclick="loadPage('checkout')" class="hover:text-secondary font-semibold">Checkout</a></li>
+            </ul>
+          </nav>
+
+          <!-- Right section: Buttons (for desktop) -->
+          <div class="hidden lg:flex items-center space-x-4 relative">
+            <a href="javascript:void(0);"
+                class="bg-primary border border-primary hover:bg-transparent text-white hover:text-primary font-semibold px-4 py-2 rounded-full inline-block">Register</a>
+            <a href="javascript:void(0);"
+                class="bg-primary border border-primary hover:bg-transparent text-white hover:text-primary font-semibold px-4 py-2 rounded-full inline-block">Login</a>
+            <div class="relative group cart-wrapper">
+                <a href="javascript:void(0);" onclick="loadPage('cart')" class="relative">
+                    <img src="assets/images/cart-shopping.svg" alt="Cart" class="h-6 w-6 group-hover:scale-120">
+                    <span class="cart-count absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+                <!-- Cart dropdown -->
+                <div id="cart-dropdown" class="absolute right-0 mt-1 w-80 bg-white shadow-lg p-4 rounded hidden group-hover:block">
+                    <div id="cart-dropdown-items" class="space-y-4">
+                        <!-- سيتم ملء هذا ديناميكياً -->
+                    </div>
+                    <a href="javascript:void(0);" onclick="loadPage('cart')" class="block text-center mt-4 border border-primary bg-primary hover:bg-transparent text-white hover:text-primary py-2 rounded-full font-semibold">Go to Cart</a>
+                </div>
+            </div>
+            <a id="search-icon" href="javascript:void(0);" class="text-white hover:text-secondary group">
+                <img src="assets/images/search-icon.svg" alt="Search"
+                    class="h-6 w-6 transition-transform transform group-hover:scale-120">
+            </a>
+            <!-- Search field -->
+            <div id="search-field"
+                class="hidden absolute top-full right-0 mt-2 w-full bg-white shadow-lg p-2 rounded">
+                <input type="text" class="w-full p-2 border border-gray-300 rounded"
+                    placeholder="Search for products...">
+            </div>
+        </div>
+      </div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay hidden absolute inset-0 z-50 lg:hidden">
+    <!-- Menu Container -->
+    <div class="mobile-menu-container bg-white h-full flex flex-col overflow-y-auto">
+      <!-- Header with logo and close button -->
+      <div class="bg-gray-dark flex justify-between items-center py-4 px-4 flex-shrink-0">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center">
+          <div>
+            <img src="assets/images/template-white-logo.png" alt="Logo" class="h-14 w-auto">
+          </div>
+        </a>
+        <!-- Close button (X) -->
+        <button id="mobile-menu-close" class="text-white focus:outline-none">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Content -->
+      <nav class="mobile-menu-content flex-1 bg-white overflow-y-auto">
+        <ul class="w-full">
+          <li><a href="javascript:void(0);" onclick="loadPage('home')" class="mobile-menu-item text-black font-semibold block py-4 px-4 border-b border-gray-200">Home</a></li>
+          <li><a href="javascript:void(0);" onclick="loadPage('products')" class="mobile-menu-item text-black font-semibold block py-4 px-4 border-b border-gray-200">Shop</a></li>
+          <li><a href="javascript:void(0);" onclick="loadPage('checkout')" class="mobile-menu-item text-black font-semibold block py-4 px-4 border-b border-gray-200">Checkout</a></li>
+        </ul>
+
+        <!-- Buttons Section -->
+        <div class="flex flex-col mt-6 space-y-3 px-4 pb-4">
+          <a href="javascript:void(0);"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center w-full">Register</a>
+          <a href="javascript:void(0);"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center w-full">Login</a>
+          <a href="javascript:void(0);" onclick="loadPage('cart')" class="mobile-menu-item bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center w-full">Cart -&nbsp;<span class="cart-count">0</span>&nbsp;items</a>
+        </div>
+
+        <!-- Search field -->
+        <div class="px-4 pb-4">
+          <input type="text" class="w-full p-2 border border-gray-300 rounded"
+              placeholder="Search for products...">
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="container mx-auto px-4 py-8">
+    <div id="app"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-line">
+      <!-- Top part -->
+      <div class="container mx-auto px-4 py-10">
+        <div class="flex flex-wrap -mx-4">
+          <!-- Menu 1 -->
+          <div class="w-full sm:w-1/6 px-4 mb-8">
+            <h3 class="text-lg font-semibold mb-4">Shop</h3>
+            <ul>
+              <li><a href="/shop.html" class="hover:text-primary">Shop</a></li>
+              <li><a href="/single-product-page.html" class="hover:text-primary">Women</a></li>
+              <li><a href="/shop.html" class="hover:text-primary">Men</a></li>
+              <li><a href="/single-product-page.html" class="hover:text-primary">Shoes</a></li>
+              <li><a href="/single-product-page.html" class="hover:text-primary">Accessories</a></li>
+            </ul>
+          </div>
+          <!-- Menu 2 -->
+          <div class="w-full sm:w-1/6 px-4 mb-8">
+            <h3 class="text-lg font-semibold mb-4">Pages</h3>
+            <ul>
+              <li><a href="/shop.html" class="hover:text-primary">Shop</a></li>
+              <li><a href="javascript:void(0);"class="hover:text-primary">Product</a></li>
+              <li><a href="javascript:void(0);" onclick="loadPage('checkout')" class="hover:text-primary">Checkout</a></li>
+              <li><a href="javascript:void(0);" class="hover:text-primary">404</a></li>
+            </ul>
+          </div>
+          <!-- Menu 3 -->
+          <div class="w-full sm:w-1/6 px-4 mb-8">
+            <h3 class="text-lg font-semibold mb-4">Account</h3>
+            <ul>
+              <li><a href="/cart.html" class="hover:text-primary">Cart</a></li>
+              <li><a href="javascript:void(0);" class="hover:text-primary">Registration</a></li>
+              <li><a href="javascript:void(0);" class="hover:text-primary">Login</a></li>
+            </ul>
+          </div>
+          <!-- Social Media -->
+          <div class="w-full sm:w-1/6 px-4 mb-8">
+            <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+            <ul>
+              <li class="flex items-center mb-2">
+                <img src="/assets/images/social_icons/facebook.svg" alt="Facebook" class="w-4 h-4 transition-transform transform hover:scale-110 mr-2">
+                <a href="javascript:void(0);" class="hover:text-primary">Facebook</a>
+              </li>
+              <li class="flex items-center mb-2">
+                <img src="/assets/images/social_icons/twitter.svg" alt="Twitter" class="w-4 h-4 transition-transform transform hover:scale-110 mr-2">
+                <a href="javascript:void(0);" class="hover:text-primary">Twitter</a>
+              </li>
+              <li class="flex items-center mb-2">
+                <img src="/assets/images/social_icons/instagram.svg" alt="Instagram" class="w-4 h-4 transition-transform transform hover:scale-110 mr-2">
+                <a href="javascript:void(0);" class="hover:text-primary">Instagram</a>
+              </li>
+              <li class="flex items-center mb-2">
+                <img src="/assets/images/social_icons/pinterest.svg" alt="Instagram" class="w-4 h-4 transition-transform transform hover:scale-110 mr-2">
+                <a href="javascript:void(0);" class="hover:text-primary">Pinterest</a>
+              </li>
+              <li class="flex items-center mb-2">
+                <img src="/assets/images/social_icons/youtube.svg" alt="Instagram" class="w-4 h-4 transition-transform transform hover:scale-110 mr-2">
+                <a href="javascript:void(0);" class="hover:text-primary">YouTube</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Contact Information -->
+          <div class="w-full sm:w-2/6 px-4 mb-8">
+            <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+            <p><img src="assets/images/template-logo.png" alt="Logo" class="h-[60px] mb-4"></p>
+            <p>123 Street Name, Damascus,Syria</p>
+            <p class="text-xl font-bold my-4">Phone: (963) 968579126</p>
+            <a href="mailto:info@company.com" class="underline">Email: info@company.com</a>
+          </div>
+        </div>
+      </div>
+    
+      <!-- Bottom part -->
+      <div class="py-6 border-t border-gray-line">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center">
+          <!-- Copyright and Links -->
+          <div class="w-full lg:w-3/4 text-center lg:text-left mb-4 lg:mb-0">
+            <p class="mb-2 font-bold">&copy; 2025 Your Company. All rights reserved.</p>
+            <ul class="flex justify-center lg:justify-start space-x-4 mb-4 lg:mb-0">
+              <li><a href="#" class="hover:text-primary">Privacy Policy</a></li>
+              <li><a href="#" class="hover:text-primary">Terms of Service</a></li>
+              <li><a href="#" class="hover:text-primary">FAQ</a></li>
+            </ul>
+            <p class="text-sm mt-4">Your shop's description goes here. This is a brief introduction to your shop and what you offer.</p>
+          </div>
+          <!-- Payment Icons -->
+          <div class="w-full lg:w-1/4 text-center lg:text-right">
+            <img src="/assets/images/social_icons/paypal.svg" alt="PayPal" class="inline-block h-8 mr-2">
+            <img src="/assets/images/social_icons/stripe.svg" alt="Stripe" class="inline-block h-8 mr-2">
+            <img src="/assets/images/social_icons/visa.svg" alt="Visa" class="inline-block h-8">
+          </div>
+        </div>
+      </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- ملفات JavaScript - يجب تحميلها بالترتيب -->
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/productDetails.js"></script>
+  <script src="js/cartPage.js"></script>
+  <script src="js/checkoutPage.js"></script>
+
+</body>
+</html>
